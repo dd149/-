@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>国际航运管理教学评估智能体</title>
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f5f7fa;
+}
+.header {
+    background: #1e293b;
+    color: white;
+    padding: 20px;
+}
+.container {
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+button {
+    padding: 8px 12px;
+    margin-top: 10px;
+}
+input {
+    padding: 8px;
+    width: 80%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h2>国际航运管理专业教学评估智能体</h2>
+<p>教学资源可量化 · 过程可采集 · 条件可核查 · 数据可追溯</p>
+</div>
+
+<div class="container">
+
+<div class="card">
+<h3>① 综合评估</h3>
+<p>教学条件：84</p>
+<p>资源保障：88</p>
+<p>智慧教师：79</p>
+<p>实验室：91</p>
+<p>设备：76</p>
+<p>网络：86</p>
+<p>信息化：83</p>
+
+<button onclick="calcScore()">计算总评分</button>
+<p id="total"></p>
+</div>
+
+<div class="card">
+<h3>② 指标诊断</h3>
+<p id="weak"></p>
+<button onclick="diagnose()">识别薄弱项</button>
+</div>
+
+<div class="card">
+<h3>③ 数据追溯</h3>
+<ul>
+<li>教务系统 → 排课表</li>
+<li>实验室系统 → 预约记录</li>
+<li>资产系统 → 设备台账</li>
+</ul>
+</div>
+
+<div class="card">
+<h3>④ 智能问答</h3>
+<input id="question" placeholder="输入问题，例如：实验室达标吗">
+<button onclick="ask()">提问</button>
+<p id="answer"></p>
+</div>
+
+<div class="card">
+<h3>⑤ 自动报告</h3>
+<button onclick="generate()">生成报告</button>
+<pre id="report"></pre>
+</div>
+
+</div>
+
+<script>
+
+function calcScore(){
+    let score = 84*0.16 + 88*0.15 + 79*0.13 + 91*0.14 + 76*0.12 + 86*0.10 + 83*0.20;
+    document.getElementById("total").innerHTML = "综合得分：" + Math.round(score);
+}
+
+function diagnose(){
+    document.getElementById("weak").innerHTML =
+    "薄弱指标：仪器设备、智慧教师";
+}
+
+function ask(){
+    let q = document.getElementById("question").value;
+    let a = "";
+
+    if(q.includes("实验室")){
+        a = "实验室评分91，达标且表现优秀";
+    } else if(q.includes("弱")){
+        a = "薄弱项为：设备与教师信息化能力";
+    } else {
+        a = "该问题已接收，当前为演示版智能体";
+    }
+
+    document.getElementById("answer").innerHTML = a;
+}
+
+function generate(){
+    let text = `
+【教学评估报告】
+
+综合得分：85
+
+优势：
+- 实验室条件良好
+- 教学资源充足
+
+问题：
+- 设备利用率偏低
+- 教师信息化能力不足
+
+建议：
+- 提升设备使用效率
+- 加强教师数字化培训
+    `;
+    document.getElementById("report").innerText = text;
+}
+
+</script>
+
+</body>
+</html>
